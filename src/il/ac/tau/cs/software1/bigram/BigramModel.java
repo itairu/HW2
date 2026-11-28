@@ -212,9 +212,12 @@ public class BigramModel {
      */
     public boolean isLegalSentence(String sentence) { // Question 5
         // TODO: implement
+        if (sentence.isEmpty()) {
+            return true;
+        }
         String[] words = sentence.split(" ");
-        int prevIndex = 0;
         int currentIndex = findIndex(mVocabulary, words[0]);
+        int prevIndex = currentIndex;
         if (currentIndex == ELEMENT_NOT_FOUND) {
             return false;
         }
