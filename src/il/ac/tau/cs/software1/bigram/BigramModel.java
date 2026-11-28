@@ -214,8 +214,12 @@ public class BigramModel {
         // TODO: implement
         String[] words = sentence.split(" ");
         int prevIndex = 0;
-        for(int i = 0; i < words.length; i++) {
-            int currentIndex = findIndex(mVocabulary, words[i]);
+        int currentIndex = findIndex(mVocabulary, words[0]);
+        if (currentIndex == ELEMENT_NOT_FOUND) {
+            return false;
+        }
+        for(int i = 1; i < words.length; i++) {
+            currentIndex = findIndex(mVocabulary, words[i]);
             if (currentIndex == ELEMENT_NOT_FOUND) {
                 return false;
             }
